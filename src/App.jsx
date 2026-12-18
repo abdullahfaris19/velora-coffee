@@ -1,8 +1,11 @@
 import { useState } from 'react'
 
 import Navbar from './components/Navbar'
+
 import Hero from './sections/Hero'
 import Menu from './sections/Menu'
+import OurStory from './sections/OurStory'
+import Footer from './sections/Footer'
 
 function App() {
 
@@ -35,7 +38,11 @@ function App() {
           onAddToCart={handleAddToCart}
         />
 
+        <OurStory />
+
       </main>
+
+      <Footer />
 
     </div>
   )
