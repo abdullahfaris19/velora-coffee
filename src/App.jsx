@@ -1,33 +1,37 @@
 import { useState } from 'react'
 
 import Navbar from './components/Navbar'
+import CartDrawer from './components/CartDrawer'
 
 import Hero from './sections/Hero'
 import Menu from './sections/Menu'
 import OurStory from './sections/OurStory'
 import Footer from './sections/Footer'
 
+import useCart from './hooks/useCart'
+
 function App() {
 
-  const [cart, setCart] = useState({})
+  const [isCartOpen, setIsCartOpen] = useState(false)
 
-  function handleAddToCart(product) {
-
-    setCart((previousCart) => ({
-
-      ...previousCart,
-
-      [product.id]:
-        (previousCart[product.id] || 0) + 1,
-
-    }))
-
-  }
+  const {
+    cart,
+    cartItems,
+    totalItems,
+    subtotal,
+    addToCart,
+    increaseQuantity,
+    decreaseQuantity,
+    removeFromCart,
+  } = useCart()
 
   return (
     <div id="home" className="min-h-screen bg-cream">
 
-      <Navbar />
+      <Navbar
+        totalItems={totalItems}
+        onOpenCart={() => setIsCartOpen(true)}
+      />
 
       <main>
 
@@ -35,7 +39,7 @@ function App() {
 
         <Menu
           cart={cart}
-          onAddToCart={handleAddToCart}
+          onAddToCart={addToCart}
         />
 
         <OurStory />
@@ -43,6 +47,17 @@ function App() {
       </main>
 
       <Footer />
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cartItems={cartItems}
+        totalItems={totalItems}
+        subtotal={subtotal}
+        increaseQuantity={increaseQuantity}
+        decreaseQuantity={decreaseQuantity}
+        removeFromCart={removeFromCart}
+      />
 
     </div>
   )
