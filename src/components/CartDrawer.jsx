@@ -20,6 +20,7 @@ function CartDrawer({
   increaseQuantity,
   decreaseQuantity,
   removeFromCart,
+  clearCart,
 }) {
 
   const dialogRef = useRef(null)
@@ -169,6 +170,28 @@ function CartDrawer({
 
             {/* Cart Products */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+                <div className="flex justify-end mb-2">
+
+  <button
+    type="button"
+    onClick={() => {
+      if (window.confirm('Remove all items from your cart?')) {
+        clearCart()
+      }
+    }}
+    className="flex items-center gap-1.5
+               text-sm text-muted
+               hover:text-red-600
+               transition-colors duration-300"
+  >
+
+    <Trash2 size={15} />
+
+    Clear Cart
+
+  </button>
+
+</div>
 
               {cartItems.map((item) => (
 

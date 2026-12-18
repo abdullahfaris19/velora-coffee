@@ -1,17 +1,84 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import products from '../data/products'
+
+const CART_KEY = 'velora-cart'
+
+// Load saved cart
+function loadCart() {
+
+  try {
+
+    const savedCart = localStorage.getItem(CART_KEY)
+
+    if (!savedCart) {
+      return {}
+    }
+
+    const parsedCart = JSON.parse(savedCart)
+
+    if (
+      !parsedCart ||
+      typeof parsedCart !== 'object' ||
+      Array.isArray(parsedCart)
+    ) {
+      return {}
+    }
+
+    const validCart = {}
+
+    products.forEach((product) => {
+
+      const quantity = parsedCart[product.id]
+
+      if (Number.isSafeInteger(quantity) && quantity > 0) {
+        validCart[product.id] = quantity
+      }
+
+    })
+
+    return validCart
+
+  } catch {
+    return {}
+  }
+
+}
 
 export default function useCart() {
 
-  const [cart, setCart] = useState({})
+  // Initialize cart from localStorage
+  const [cart, setCart] = useState(loadCart)
 
-  // Add a product
+  // Save cart whenever it changes
+  useEffect(() => {
+
+    try {
+
+      if (Object.keys(cart).length === 0) {
+
+        localStorage.removeItem(CART_KEY)
+
+      } else {
+
+        localStorage.setItem(
+          CART_KEY,
+          JSON.stringify(cart)
+        )
+
+      }
+
+    } catch {
+
+      console.warn('Unable to save shopping cart')
+
+    }
+
+  }, [cart])
+
+  // Add product
   function addToCart(product) {
 
-    setCart((previousCart) => ({
-      ...previousCart,
-      [product.id]: (previousCart[product.id] || 0) + 1,
-    }))
+    increaseQuantity(product.id)
 
   }
 
@@ -33,9 +100,13 @@ export default function useCart() {
       const updatedCart = { ...previousCart }
 
       if (updatedCart[id] > 1) {
+
         updatedCart[id] -= 1
+
       } else {
+
         delete updatedCart[id]
+
       }
 
       return updatedCart
@@ -44,7 +115,7 @@ export default function useCart() {
 
   }
 
-  // Remove a product completely
+  // Remove single product
   function removeFromCart(id) {
 
     setCart((previousCart) => {
@@ -59,7 +130,14 @@ export default function useCart() {
 
   }
 
-  // Get products currently in cart
+  // Clear entire cart
+  function clearCart() {
+
+    setCart({})
+
+  }
+
+  // Get cart products
   const cartItems = products
     .filter((product) => cart[product.id] > 0)
     .map((product) => ({
@@ -67,7 +145,7 @@ export default function useCart() {
       quantity: cart[product.id],
     }))
 
-  // Calculate total quantity
+  // Calculate total items
   const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -88,6 +166,7 @@ export default function useCart() {
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
+    clearCart,
   }
 
 }

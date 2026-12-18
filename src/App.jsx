@@ -23,7 +23,8 @@ function App() {
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
-  } = useCart()
+clearCart,
+} = useCart()
 
   return (
     <div id="home" className="min-h-screen bg-cream">
@@ -57,6 +58,7 @@ function App() {
         increaseQuantity={increaseQuantity}
         decreaseQuantity={decreaseQuantity}
         removeFromCart={removeFromCart}
+        clearCart={clearCart}
       />
 
     </div>
