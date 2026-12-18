@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colours */
+  --color-cream: #F8F5F0;
+  --color-espresso: #2C1810;
+  --color-coffee: #6F4E37;
+  --color-caramel: #B8865B;
+  --color-copper: #986238;
+  --color-muted: #6B625C;
+  --color-latte: #F3EAE0;
+
+  /* Typography */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-espresso font-sans;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
