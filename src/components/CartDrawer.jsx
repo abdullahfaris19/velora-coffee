@@ -1,4 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+import Checkout from './Checkout'
+import OrderSuccess from './OrderSuccess'
 
 import {
   X,
@@ -24,6 +27,19 @@ function CartDrawer({
 }) {
 
   const dialogRef = useRef(null)
+  const [step, setStep] = useState('cart')
+
+const [confirmedOrder, setConfirmedOrder] = useState(null)
+
+function handleConfirmOrder(orderDetails) {
+
+  setConfirmedOrder(orderDetails)
+
+  setStep('success')
+
+  clearCart()
+
+}
 
   useEffect(() => {
 
@@ -76,6 +92,23 @@ function CartDrawer({
                  bg-cream text-espresso
                  shadow-2xl"
     >
+        {step === 'checkout' ? (
+
+  <Checkout
+    cartItems={cartItems}
+    subtotal={subtotal}
+    onBack={() => setStep('cart')}
+    onConfirm={handleConfirmOrder}
+  />
+
+) : step === 'success' ? (
+
+  <OrderSuccess
+    order={confirmedOrder}
+    onClose={onClose}
+  />
+
+) : (
 
       <div className="flex flex-col h-full">
 
@@ -335,15 +368,24 @@ function CartDrawer({
               </div>
 
               <button
-                type="button"
-                disabled
-                className="w-full bg-coffee text-white
-                           py-4 rounded-full font-medium
-                           disabled:opacity-60
-                           disabled:cursor-not-allowed"
-              >
-                Checkout — Coming Soon
-              </button>
+  type="button"
+  onClick={() => setStep('checkout')}
+  className="group w-full bg-coffee text-white
+             py-4 rounded-full font-medium
+             flex items-center justify-center gap-3
+             hover:bg-espresso
+             transition-colors duration-300"
+>
+
+  Proceed to Checkout
+
+  <ArrowRight
+    size={19}
+    className="group-hover:translate-x-1
+               transition-transform duration-300"
+  />
+
+</button>
 
               <button
                 type="button"
@@ -360,10 +402,11 @@ function CartDrawer({
 
         )}
 
-      </div>
+            </div>
+
+      )}
 
     </dialog>
-  )
-}
+  )}
 
 export default CartDrawer

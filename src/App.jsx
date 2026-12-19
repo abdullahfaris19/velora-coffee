@@ -50,6 +50,7 @@ clearCart,
       <Footer />
 
       <CartDrawer
+       key={isCartOpen ? 'open' : 'closed'}
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         cartItems={cartItems}
