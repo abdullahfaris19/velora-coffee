@@ -77,3 +77,54 @@
   }
 
 }
+
+/* Global improvements */
+
+::selection {
+  background-color: #6F4E37;
+  color: #FFFFFF;
+}
+
+/* Keyboard navigation */
+
+:focus-visible {
+  outline: 3px solid #986238;
+  outline-offset: 4px;
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8865B;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6F4E37;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+}

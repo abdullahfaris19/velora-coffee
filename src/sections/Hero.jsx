@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 
-import coffeeCup from '../assets/images/coffee-cup.webp'
-import coffeeBean from '../assets/images/coffee-bean.webp'
+import coffeeCup from '../assets/optimized/coffee-cup.webp'
+import coffeeBean from '../assets/optimized/coffee-bean.webp'
 
 import useHeroAnimation from '../hooks/useHeroAnimation'
 
@@ -99,13 +99,17 @@ function Hero() {
 
         {/* Coffee Cup */}
         <img
-          src={coffeeCup}
-          alt="Velora cappuccino with latte art"
-          draggable={false}
-          className="hero-cup absolute w-[88%]
-                     top-[3%] left-[4%] z-10
-                     drop-shadow-[0_25px_30px_rgba(44,24,16,0.15)]"
-        />
+  src={coffeeCup}
+  alt="Velora cappuccino with latte art"
+  width={1000}
+height={1000}
+  fetchPriority="high"
+  loading="eager"
+  draggable={false}
+  className="hero-cup absolute w-[88%]
+             top-[3%] left-[4%] z-10
+             drop-shadow-[0_25px_30px_rgba(44,24,16,0.15)]"
+/>
 
         {/* Bean 1 */}
         <img

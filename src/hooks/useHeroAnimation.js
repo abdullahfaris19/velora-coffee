@@ -21,10 +21,12 @@ export default function useHeroAnimation(container) {
 
       // Text animation
       tl.from('.hero-text', {
-        y: 40,
-        opacity: 0,
-        stagger: 0.15,
-      })
+  y: 20,
+  opacity: 0.3,
+  duration: 0.7,
+  stagger: 0.08,
+  ease: 'power3.out',
+})
 
       // Background circle
       .from('.hero-circle', {
@@ -35,11 +37,11 @@ export default function useHeroAnimation(container) {
 
       // Coffee cup entrance
       .from('.hero-cup', {
-        scale: 0.8,
-        rotation: -8,
-        opacity: 0,
-        duration: 1.3,
-      }, '-=1')
+  scale: 0.94,
+  rotation: -4,
+  duration: 0.9,
+  ease: 'power3.out',
+}, 0)
 
       // Coffee beans entrance
       .from('.hero-bean', {

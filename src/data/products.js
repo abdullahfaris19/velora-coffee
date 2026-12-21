@@ -1,6 +1,6 @@
-import cappuccino from '../assets/images/coffee-cup.webp'
-import caramelLatte from '../assets/images/caramel-latte.webp'
-import icedMocha from '../assets/images/iced-mocha.webp'
+import cappuccino from '../assets/optimized/coffee-cup.webp'
+import caramelLatte from '../assets/optimized/caramel-latte.webp'
+import icedMocha from '../assets/optimized/iced-mocha.webp'
 
 const products = [
   {

@@ -23,17 +23,20 @@ function ProductCard({ product, onAddToCart, quantity }) {
       >
 
         <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          draggable={false}
-          className="w-[75%] h-[85%]
-                     object-contain
-                     drop-shadow-lg
-                     group-hover:scale-110
-                     group-hover:-rotate-3
-                     transition-transform duration-500"
-        />
+  src={product.image}
+  alt={product.name}
+  width={1254}
+  height={1254}
+  loading="lazy"
+  decoding="async"
+  draggable={false}
+  className="w-[75%] h-[85%]
+             object-contain
+             drop-shadow-lg
+             group-hover:scale-110
+             group-hover:-rotate-3
+             transition-transform duration-500"
+/>
 
       </div>
 

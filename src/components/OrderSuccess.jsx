@@ -8,12 +8,12 @@ function OrderSuccess({ order, onClose }) {
     <div
       className="flex flex-col items-center
                  justify-center min-h-full
-                 text-center px-7 py-10"
+text-center px-6 py-5 sm:py-10"
     >
 
       {/* Success Icon */}
       <div
-        className="w-24 h-24 bg-latte
+        className="w-16 h-16 sm:w-24 sm:h-24 bg-latte
                    rounded-full flex items-center
                    justify-center mb-7"
       >
@@ -53,7 +53,7 @@ function OrderSuccess({ order, onClose }) {
       {/* Order Details */}
       <div
         className="w-full bg-white rounded-2xl
-                   p-6 mt-8 text-left space-y-4"
+p-5 mt-5 sm:mt-8 text-left space-y-3"
       >
 
         <div className="flex justify-between gap-3 text-sm">

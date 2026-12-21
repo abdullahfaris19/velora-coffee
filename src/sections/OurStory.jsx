@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 
-import barista from '../assets/images/barista.webp'
+import barista from '../assets/optimized/barista.webp'
 
 import useStoryAnimation from '../hooks/useStoryAnimation'
 
@@ -30,13 +30,16 @@ function OurStory() {
       >
 
         <img
-          src={barista}
-          alt="Barista pouring steamed milk into a cup of coffee"
-          loading="lazy"
-          draggable={false}
-          className="story-photo w-full h-full
-                     object-cover"
-        />
+  src={barista}
+  alt="Barista pouring steamed milk into a cup of coffee"
+  width={1000}
+height={800}
+  loading="lazy"
+  decoding="async"
+  draggable={false}
+  className="story-photo w-full h-full
+             object-cover"
+/>
 
       </div>
 
