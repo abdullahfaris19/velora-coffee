@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-
+    <!-- Basic Configuration -->
     <meta charset="UTF-8" />
 
     <meta
@@ -9,17 +9,17 @@
       content="width=device-width, initial-scale=1.0"
     />
 
+    <!-- Performance Optimization -->
     <link
-  rel="preload"
-  as="image"
-  href="/src/assets/optimized/coffee-cup.webp"
-  type="image/webp"
-  fetchpriority="high"
-/>
+      rel="preload"
+      as="image"
+      href="/src/assets/optimized/coffee-cup.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
-    <title>
-      Velora Coffee | Premium Artisan Coffee
-    </title>
+    <!-- Primary SEO -->
+    <title>Velora Coffee | Premium Artisan Coffee</title>
 
     <meta
       name="description"
@@ -30,13 +30,28 @@
 
     <meta name="theme-color" content="#F8F5F0" />
 
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://velora-coffee-nine.vercel.app/"
+    />
+
+    <!-- Favicon -->
     <link
       rel="icon"
       type="image/svg+xml"
       href="%BASE_URL%favicon.svg"
     />
 
-    <!-- Social Media Preview -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:url"
+      content="https://velora-coffee-nine.vercel.app/"
+    />
 
     <meta
       property="og:title"
@@ -45,18 +60,51 @@
 
     <meta
       property="og:description"
-      content="Life begins with coffee. Explore a premium coffee website designed and developed by Abdullah Faris."
+      content="Life begins with coffee. Explore handcrafted coffee, signature brews and an interactive ordering experience designed by Abdullah Faris."
     />
 
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://velora-coffee-nine.vercel.app/og-image.jpg"
+    />
 
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta
+      property="og:image:alt"
+      content="Velora Coffee website design on desktop and mobile"
+    />
+
+    <meta property="og:site_name" content="Velora Coffee" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:title"
+      content="Velora Coffee | Premium Artisan Coffee"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Explore Velora Coffee, a modern artisan coffee website designed and developed by Abdullah Faris."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://velora-coffee-nine.vercel.app/og-image.jpg"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Velora Coffee responsive website design"
+    />
   </head>
 
   <body>
-
     <div id="root"></div>
 
     <script type="module" src="/src/main.jsx"></script>
-
   </body>
 </html>
